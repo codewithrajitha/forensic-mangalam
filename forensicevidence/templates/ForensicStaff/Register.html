@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Registration</title>
+
+    <!-- Assuming you already have these -->
+    <link rel="stylesheet" href="/static/staff/fonts/linearicons/style.css">
+    <link rel="stylesheet" href="/static/staff/css/style.css">
+
+    <style>
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 4px;
+            display: none;
+        }
+        .form-holder {
+            position: relative;
+        }
+        input:invalid:focus ~ .error-message,
+        input.show-error ~ .error-message {
+            display: block;
+        }
+        .gender-group label {
+            margin-right: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+       {% for i in messages %}
+            <div class="messages">{{ i }}</div>
+        {% endfor %}
+
+    <div class="inner">
+        <img src="/static/staff/images/image-1.png" alt="" class="image-1">
+
+        <form action="/myapp/Register_POST/" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <h3>Staff Register</h3>
+
+            <div class="form-holder">
+                <span class="lnr lnr-user"></span>
+                <input type="text" name="name" class="form-control" placeholder="Full Name" required minlength="2" maxlength="80">
+                <div class="error-message">Please enter a valid name (2–80 characters)</div>
+            </div>
+
+            <div class="form-holder">
+                <span class="lnr lnr-envelope"></span>
+                <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+                <div class="error-message">Please enter a valid email address</div>
+            </div>
+
+            <div class="form-holder">
+                <span class="lnr lnr-phone-handset"></span>
+                <input type="tel" 
+                       name="phone" 
+                       class="form-control" 
+                       placeholder="Phone Number (10 digits)" 
+                       pattern="[6789][0-9]{9}" 
+                       maxlength="10" 
+                       title="Phone number must be 10 digits starting with 6,7,8 or 9"
+                       required>
+                <div class="error-message">Phone must be 10 digits starting with 6–9 (e.g., 8123456789)</div>
+            </div>
+
+            <div class="form-holder">
+                <label>Gender</label><br>
+                <div class="gender-group">
+                    <input type="radio" name="gender" value="male" id="gender-male" required>
+                    <label for="gender-male">Male</label>
+
+                    <input type="radio" name="gender" value="female" id="gender-female">
+                    <label for="gender-female">Female</label>
+
+                    <input type="radio" name="gender" value="other" id="gender-other">
+                    <label for="gender-other">Other</label>
+                </div>
+                <div class="error-message">Please select your gender</div>
+            </div>
+
+            <div class="form-holder">
+                <span class="lnr lnr-calendar-full"></span>
+                <input type="date" 
+                       name="Dob" 
+                       class="form-control" 
+                       id="dobInput"
+                       required>
+                <div class="error-message" id="dobError">You must be at least 18 years old</div>
+            </div>
+
+            <div class="form-holder">
+                <span class="lnr lnr-location"></span>
+                <input type="text" name="place" class="form-control" placeholder="Place / City" maxlength="100">
+            </div>
+
+            <div class="form-holder">
+                <span class="lnr lnr-lock"></span>
+                <input type="text" 
+                       name="pin" 
+                       class="form-control" 
+                       placeholder="PIN Code (6 digits)" 
+                       pattern="[0-9]{6}" 
+                       maxlength="6" 
+                       title="PIN must be exactly 6 digits"
+                       required>
+                <div class="error-message">PIN must be exactly 6 digits (0-9)</div>
+            </div>
+
+            <div class="form-holder">
+                <span class="lnr lnr-map"></span>
+                <input type="text" name="district" class="form-control" placeholder="District" maxlength="80">
+            </div>
+
+            <div class="form-holder">
+                <span class="lnr lnr-flag"></span>
+                <input type="text" name="state" class="form-control" placeholder="State" maxlength="50">
+            </div>
+
+            <div class="form-holder">
+                <span class="lnr lnr-picture"></span>
+                <input type="file" 
+                       name="Image"
+                       class="form-control"
+                       required>
+                <div class="error-message">Please upload a profile picture (JPG, PNG, WebP)</div>
+            </div>
+            <div class="form-holder">
+    <span class="lnr lnr-user"></span>
+    <input type="text"
+           name="uname"
+           class="form-control"
+           placeholder="Username"
+           pattern="^[a-zA-Z0-9_.]{5,20}$"
+           title="5–20 characters. Letters, numbers, underscore (_) and dot (.) only"
+           required>
+    <div class="error-message">
+        Username must be 5–20 characters (letters, numbers, _ or .)
+    </div>
+</div>
+<div class="form-holder">
+    <span class="lnr lnr-lock"></span>
+    <input type="password"
+           name="password"
+           class="form-control"
+           placeholder="Password"
+           id="passwordInput"
+           required>
+    <div class="error-message" id="passwordError">
+        Password must be at least 8 characters, include uppercase, lowercase, number & special character
+    </div>
+</div>
+
+            <button type="submit">
+                <span>Register</span>
+            </button>
+        </form>
+
+        <img src="/static/staff/images/image-2.png" alt="" class="image-2">
+    </div>
+</div>
+
+<script>
+    // Password strength validation
+const passwordInput = document.getElementById('passwordInput');
+const passwordError = document.getElementById('passwordError');
+
+if (passwordInput.value) {
+    const password = passwordInput.value;
+    const strongPassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+    if (!strongPassword.test(password)) {
+        isValid = false;
+        passwordInput.classList.add('show-error');
+        passwordError.style.display = 'block';
+    }
+}
+
+// Real-time + submit validation
+document.getElementById('staffRegisterForm').addEventListener('submit', function(e) {
+    let isValid = true;
+
+    // Clear previous error states
+    document.querySelectorAll('.form-control').forEach(el => el.classList.remove('show-error'));
+
+    // DOB age validation
+    const dobInput = document.getElementById('dobInput');
+    const dobError = document.getElementById('dobError');
+    if (dobInput.value) {
+        const birthDate = new Date(dobInput.value);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const m = today.getMonth() - birthDate.getMonth();
+        
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+
+        if (age < 18) {
+            isValid = false;
+            dobInput.classList.add('show-error');
+            dobError.textContent = "You must be at least 18 years old";
+        }
+    }
+
+    // Radio button group validation
+    const genderSelected = document.querySelector('input[name="gender"]:checked');
+    if (!genderSelected) {
+        isValid = false;
+        document.querySelector('.gender-group').parentElement.querySelector('.error-message').style.display = 'block';
+    }
+
+    if (!isValid) {
+        e.preventDefault();
+        alert("Please correct the errors in the form.");
+    }
+});
+
+// Optional: real-time phone & pin feedback
+document.querySelector('input[name="phone"]').addEventListener('input', function(e) {
+    this.value = this.value.replace(/\D/g, '');
+});
+
+document.querySelector('input[name="pin"]').addEventListener('input', function(e) {
+    this.value = this.value.replace(/\D/g, '');
+});
+</script>
+
+</body>
+</html>

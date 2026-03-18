@@ -1,0 +1,180 @@
+{% extends 'Admin/adminhome.html' %}
+{% block body %}
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Approved Forensic Staff</title>
+
+  <!-- DataTables CSS -->
+  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+
+  <style>
+      body{
+          background: linear-gradient(135deg, #f1f5f9, #e0f2fe);
+          font-family: 'Segoe UI', sans-serif;
+      }
+
+      .main-card{
+          background: #ffffff;
+          border-radius: 18px;
+          box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+          padding: 30px;
+      }
+
+      .page-title{
+          font-weight: 700;
+          color: #1e293b;
+          letter-spacing: 0.5px;
+      }
+
+      .table{
+          border-radius: 15px;
+          overflow: hidden;
+          border: none;
+      }
+
+      .table thead{
+          background: linear-gradient(to right, #16a34a, #15803d);
+          color: white;
+          font-size: 14px;
+          text-transform: uppercase;
+      }
+
+      .table thead th{
+          border: none;
+          padding: 14px;
+      }
+
+      .table tbody td{
+          vertical-align: middle;
+          font-size: 14px;
+          padding: 12px;
+          border-color: #f1f5f9;
+      }
+
+      .table tbody tr{
+          transition: 0.3s ease;
+      }
+
+      .table tbody tr:hover{
+          background-color: #f0fdf4;
+          transform: scale(1.01);
+      }
+
+      .profile-img{
+          width: 65px;
+          height: 65px;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 3px solid #bbf7d0;
+          transition: 0.3s;
+      }
+
+      .profile-img:hover{
+          transform: scale(1.1);
+      }
+
+      /* DataTables Custom Styling */
+      .dataTables_filter input{
+          border-radius: 20px;
+          padding: 5px 12px;
+          border: 1px solid #cbd5e1;
+      }
+
+      .dataTables_length select{
+          border-radius: 8px;
+          padding: 4px;
+      }
+
+      .pagination .page-link{
+          border-radius: 8px !important;
+          margin: 0 3px;
+          color: #15803d;
+      }
+
+      .pagination .active .page-link{
+          background-color: #15803d;
+          border-color: #15803d;
+      }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container py-5">
+    <div class="main-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="page-title">Approved Forensic Staff</h3>
+        </div>
+
+        <div class="table-responsive">
+            <table id="registrationTable" class="table align-middle">
+                <thead class="text-center table-dark">
+                    <tr>
+                        <th>Sl No</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Gender</th>
+                        <th>Dob</th>
+                        <th>Place</th>
+                        <th>Pin</th>
+                        <th>District</th>
+                        <th>State</th>
+                    </tr>
+                </thead>
+
+                <tbody class="text-center">
+                    {% for i in data %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>
+                            <img src="{{ i.Image.url }}" class="profile-img">
+                        </td>
+
+                        <td class="fw-semibold">{{ i.Name }}</td>
+                        <td>{{ i.Email }}</td>
+                        <td>{{ i.Phone }}</td>
+                        <td>{{ i.Gender }}</td>
+                        <td>{{ i.Dob }}</td>
+                        <td>{{ i.Place }}</td>
+                        <td>{{ i.Pin }}</td>
+                        <td>{{ i.District }}</td>
+                        <td>{{ i.State }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+      $('#registrationTable').DataTable({
+          pageLength: 5,
+          lengthMenu: [5, 10, 25, 50],
+          language: {
+              searchPlaceholder: "Search approved staff...",
+              search: ""
+          }
+      });
+    });
+</script>
+
+</body>
+</html>
+
+{% endblock %}

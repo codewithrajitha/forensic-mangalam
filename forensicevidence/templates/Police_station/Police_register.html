@@ -1,0 +1,469 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Police Station Registration</title>#}
+{##}
+{#    <!-- Assuming same assets as your staff form -->#}
+{#    <link rel="stylesheet" href="/static/staff/fonts/linearicons/style.css">#}
+{#    <link rel="stylesheet" href="/static/staff/css/style.css">#}
+{##}
+{#    <style>#}
+{#        .error-message {#}
+{#            color: #e74c3c;#}
+{#            font-size: 0.85rem;#}
+{#            margin-top: 5px;#}
+{#            display: none;#}
+{#        }#}
+{#        .form-holder input:invalid:focus ~ .error-message,#}
+{#        .form-holder input.show-error ~ .error-message,#}
+{#        .form-holder .radio-group.show-error ~ .error-message {#}
+{#            display: block;#}
+{#        }#}
+{#        .radio-group label {#}
+{#            margin-right: 25px;#}
+{#            cursor: pointer;#}
+{#        }#}
+{#        .form-holder {#}
+{#            position: relative;#}
+{#        }#}
+{#    </style>#}
+{#</head>#}
+{#<body>#}
+{##}
+{#<div class="wrapper">#}
+{##}
+{#       {% for i in messages %}#}
+{#            <div class="messages">{{ i }}</div>#}
+{#        {% endfor %}#}
+{##}
+{#    <div class="inner">#}
+{#        <!-- You can reuse or replace with police-themed image if available -->#}
+{#        <img src="/static/staff/images/image-1.png" alt="" class="image-1">#}
+{##}
+{#        <form action="/myapp/Police_register_POST/" method="POST" id="policeRegisterForm" enctype="multipart/form-data">#}
+{#            {% csrf_token %}#}
+{#            <h3>Police Station Register</h3>#}
+{##}
+{#            <div class="form-holder">#}
+{#                <span class="lnr lnr-apartment"></span>#}
+{#                <input type="text" name="StationName" class="form-control" placeholder="Station Name" required minlength="3" maxlength="120">#}
+{#                <div class="error-message">Station name should be 3–120 characters</div>#}
+{#            </div>#}
+{##}
+{#            <div class="form-holder">#}
+{#                <span class="lnr lnr-briefcase"></span>#}
+{#                <input type="text" name="post" class="form-control" placeholder="Post / Designation" required minlength="2" maxlength="80">#}
+{#                <div class="error-message">Post must be 2–80 characters</div>#}
+{#            </div>#}
+{##}
+{#            <div class="form-holder">#}
+{#                <span class="lnr lnr-lock"></span>#}
+{#                <input type="text" name="pin" class="form-control" placeholder="PIN Code (6 digits)"#}
+{#                       pattern="[0-9]{6}" maxlength="6" required title="Exactly 6 digits">#}
+{#                <div class="error-message">PIN must be exactly 6 digits</div>#}
+{#            </div>#}
+{##}
+{#            <div class="form-holder">#}
+{#                <span class="lnr lnr-location"></span>#}
+{#                <input type="text" name="place" class="form-control" placeholder="Place / Locality" required minlength="2" maxlength="100">#}
+{#                <div class="error-message">Please enter a valid place name</div>#}
+{#            </div>#}
+{##}
+{#            <div class="form-holder">#}
+{#                <span class="lnr lnr-envelope"></span>#}
+{#                <input type="email" name="email" class="form-control" placeholder="Official Email" required>#}
+{#                <div class="error-message">Enter a valid email address</div>#}
+{#            </div>#}
+{##}
+{#            <div class="form-holder">#}
+{#                <span class="lnr lnr-phone-handset"></span>#}
+{#                <input type="tel" name="phone" class="form-control" placeholder="Phone Number (10 digits)"#}
+{#                       pattern="[6789][0-9]{9}" maxlength="10" required title="10 digits starting with 6-9">#}
+{#                <div class="error-message">Phone must be 10 digits starting with 6,7,8 or 9</div>#}
+{#            </div>#}
+{##}
+{#            <div class="form-holder">#}
+{#                <span class="lnr lnr-user"></span>#}
+{#                <input type="text" name="u_name" class="form-control" placeholder="Username"#}
+{#                       pattern="[a-zA-Z0-9_-]{4,20}" minlength="4" maxlength="20" required>#}
+{#                <div class="error-message">4–20 characters (letters, numbers, -, _ only)</div>#}
+{#            </div>#}
+{##}
+{#            <div class="form-holder">#}
+{#                <span class="lnr lnr-lock"></span>#}
+{#                <input type="password" name="pass" class="form-control" placeholder="Password (min 8 chars)"#}
+{#                       minlength="8" required>#}
+{#                <div class="error-message">Password must be at least 8 characters</div>#}
+{#            </div>#}
+{##}
+{#            <!-- Optional: you can add image upload like staff form -->#}
+{#            <!--#}
+{#            <div class="form-holder">#}
+{#                <span class="lnr lnr-picture"></span>#}
+{#                <input type="file" name="station_image" class="form-control" accept="image/*">#}
+{#                <div class="error-message">Optional: Upload station photo (JPG, PNG)</div>#}
+{#            </div>#}
+{#            -->#}
+{##}
+{#            <button type="submit">#}
+{#                <span>Register Station</span>#}
+{#            </button>#}
+{#        </form>#}
+{##}
+{#        <img src="/static/staff/images/image-2.png" alt="" class="image-2">#}
+{#    </div>#}
+{#</div>#}
+{##}
+{#<script src="/static/staff/js/jquery-3.3.1.min.js"></script>#}
+{#<!-- If you have main.js already, keep it -->#}
+{#<!-- <script src="/static/staff/js/main.js"></script> -->#}
+{##}
+{#<script>#}
+{#// Input cleanup + better real-time feel#}
+{#document.querySelectorAll('input[type="tel"], input[name="pin"]').forEach(input => {#}
+{#    input.addEventListener('input', function(e) {#}
+{#        this.value = this.value.replace(/\D/g, '');#}
+{#    });#}
+{#});#}
+{##}
+{#document.getElementById('policeRegisterForm').addEventListener('submit', function(e) {#}
+{#    let isValid = true;#}
+{#    document.querySelectorAll('.form-control').forEach(el => el.classList.remove('show-error'));#}
+{##}
+{#    // You can add more custom checks here if needed (e.g. password strength)#}
+{##}
+{#    // HTML5 validation + our custom classes#}
+{#    if (!this.checkValidity()) {#}
+{#        isValid = false;#}
+{#        document.querySelectorAll(':invalid').forEach(el => {#}
+{#            if (el.matches('input')) el.classList.add('show-error');#}
+{#        });#}
+{#    }#}
+{##}
+{#    if (!isValid) {#}
+{#        e.preventDefault();#}
+{#        // Optional: smooth scroll to first error#}
+{#        const firstError = document.querySelector('.show-error, :invalid');#}
+{#        if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });#}
+{#    }#}
+{#});#}
+{#</script>#}
+{##}
+{#</body>#}
+{#</html>#}
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Station Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0a2a6e;        /* Deep police blue */
+            --primary-dark: #081f54;
+            --accent: #c8102e;          /* Police red accent */
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --dark: #343a40;
+            --error: #dc3545;
+            --success: #198754;
+            --shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+            min-height: 100vh;
+            padding: 20px 15px;
+            color: var(--dark);
+        }
+
+        .wrapper {
+            max-width: 520px;
+            margin: 30px auto;
+        }
+
+        .inner {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 28px 30px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .header h3 {
+            font-size: 1.65rem;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        form {
+            padding: 30px 28px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        input.form-control {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        input.form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(10, 42, 110, 0.15);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.82rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        input:invalid:focus ~ .error-message,
+        input.show-error ~ .error-message {
+            display: block;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-top: 12px;
+            letter-spacing: 0.4px;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(10,42,110,0.3);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        .messages {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #ffeeba;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 480px) {
+            .inner {
+                margin: 0 -10px;
+                border-radius: 0;
+            }
+            form {
+                padding: 24px 20px 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+    {% for i in messages %}
+        <div class="messages">{{ i }}</div>
+    {% endfor %}
+
+    <div class="inner">
+
+        <div class="header">
+            <h3>Police Station Registration</h3>
+        </div>
+
+        <form action="/myapp/Police_register_POST/" method="POST" id="policeRegisterForm" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="StationName">Station Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-building"></i>
+                    <input type="text" name="StationName" id="StationName" class="form-control" placeholder="Enter station name" required minlength="3" maxlength="120">
+                </div>
+                <div class="error-message">Station name should be 3–120 characters</div>
+            </div>
+
+            <div class="form-group">
+                <label for="post">Post / Designation</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-id-badge"></i>
+                    <input type="text" name="post" id="post" class="form-control" placeholder="Your post / designation" required minlength="2" maxlength="80">
+                </div>
+                <div class="error-message">Post must be 2–80 characters</div>
+            </div>
+
+            <div class="form-group">
+                <label for="pin">PIN Code</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-map-pin"></i>
+                    <input type="text" name="pin" id="pin" class="form-control" placeholder="6-digit PIN code" pattern="[0-9]{6}" maxlength="6" required title="Exactly 6 digits">
+                </div>
+                <div class="error-message">PIN must be exactly 6 digits</div>
+            </div>
+
+            <div class="form-group">
+                <label for="place">Place / Locality</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input type="text" name="place" id="place" class="form-control" placeholder="Area / locality" required minlength="2" maxlength="100">
+                </div>
+                <div class="error-message">Please enter a valid place name</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Official Email</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" id="email" class="form-control" placeholder="official@email.com" required>
+                </div>
+                <div class="error-message">Enter a valid email address</div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" name="phone" id="phone" class="form-control" placeholder="10-digit mobile number" pattern="[6789][0-9]{9}" maxlength="10" required title="10 digits starting with 6-9">
+                </div>
+                <div class="error-message">Phone must be 10 digits starting with 6,7,8 or 9</div>
+            </div>
+
+            <div class="form-group">
+                <label for="u_name">Username</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="u_name" id="u_name" class="form-control" placeholder="Choose username" pattern="[a-zA-Z0-9_-]{4,20}" minlength="4" maxlength="20" required>
+                </div>
+                <div class="error-message">4–20 characters (letters, numbers, -, _ only)</div>
+            </div>
+
+            <div class="form-group">
+                <label for="pass">Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="pass" id="pass" class="form-control" placeholder="Minimum 8 characters" minlength="8" required>
+                </div>
+                <div class="error-message">Password must be at least 8 characters</div>
+            </div>
+
+            <!-- Uncomment if you want to add image upload later -->
+            <!--
+            <div class="form-group">
+                <label for="station_image">Station Photo (optional)</label>
+                <input type="file" name="station_image" id="station_image" accept="image/*" style="width:100%; padding:10px 0;">
+            </div>
+            -->
+
+            <button type="submit">
+                Register Police Station
+            </button>
+        </form>
+
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<script>
+// Keep your original input cleanup + validation logic
+document.querySelectorAll('input[type="tel"], input[name="pin"]').forEach(input => {
+    input.addEventListener('input', function(e) {
+        this.value = this.value.replace(/\D/g, '');
+    });
+});
+
+document.getElementById('policeRegisterForm').addEventListener('submit', function(e) {
+    let isValid = true;
+    document.querySelectorAll('.form-control').forEach(el => el.classList.remove('show-error'));
+
+    if (!this.checkValidity()) {
+        isValid = false;
+        document.querySelectorAll(':invalid').forEach(el => {
+            if (el.matches('input')) el.classList.add('show-error');
+        });
+    }
+
+    if (!isValid) {
+        e.preventDefault();
+        const firstError = document.querySelector('.show-error, :invalid');
+        if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+});
+</script>
+
+</body>
+</html>

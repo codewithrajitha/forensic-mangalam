@@ -1,0 +1,46 @@
+{% extends 'ForensicStaff/index.html' %}
+{% block body %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form action=""method="post">
+    <label for="Evidence Type">Evidence Type</label>
+    <input type="text" name="EvidenceType" > <br><br>
+    <label for="Evidence  Description">Evidence  Description</label>
+    <input type="text" name=" EvidenceDescription"> <br> <br>
+    <label for="Collected Date">Collected Date</label>
+    <input type="date" name="Collected Date"> <br> <br>
+        <label for="Verified">Verified</label>
+        <input type="text" name="Verified"> <br> <br>
+            <label for="Report File">Report File</label>
+            <input type="file" name="ReportFile"><br> <br>
+                <label for="Staff Name">Staff Name</label>
+                <input type="text" name="StaffName"><br> <br>
+                <label for="Staff Email">Staff Email</label>
+                <input type="email" name="StaffEmail"><br> <br>
+     <label for="Crime Title">Crime Title</label>
+                <input type="text" name="CrimeTitle"><br> <br>
+     <label for="Crime Description">Crime Description</label>
+                <input type="text" name="CrimeDescription"><br> <br>
+
+
+
+    <input type="Submit"value="Submit">
+
+
+
+
+
+
+
+
+
+</form>
+
+</body>
+</html>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'Court/index.html' %}
+{% block body %}
+
+<div class="container mt-4">
+    <h3 class="mb-3">Blockchain Evidence for Case</h3>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark table-dark">
+            <tr>
+                <th>#</th>
+                <th>Staff Name</th>
+                <th>Description</th>
+                <th>Collected Date</th>
+                <th>Report File</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for e in evidences %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ e.staffName }}</td>
+                <td>{{ e.description }}</td>
+                <td>{{ e.collectedDate }}</td>
+
+
+                <td>
+                    {% if e.reportFile %}
+                        <a href="{{ e.reportFile }}"
+                           target="_blank"
+                           class="btn btn-sm btn-primary">
+                            View / Download
+                        </a>
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">
+                    No blockchain evidence found
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

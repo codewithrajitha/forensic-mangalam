@@ -1,0 +1,64 @@
+{#{% extends 'Police_station/index.html' %}#}
+{#{% block body %}#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Title</title>#}
+{#</head>#}
+{#<body>#}
+{#<form action=""method="post">#}
+{#    <label for="Description">Description</label>#}
+{#    <input type="text" name="Description" > <br><br>#}
+{#    <label for="Type">Type</label>#}
+{#    <input type="text" name="Type"> <br> <br>#}
+{#    <label for="Collecteddate">Collected date</label>#}
+{#    <input type="date" name="Collecteddate"> <br> <br>#}
+{#        <label for="Verified">Verified</label>#}
+{#        <input type="text" name="Verified"> <br> <br>#}
+{#            <label for="ReportFile">Report File</label>#}
+{#            <input type="file" name="ReportFile"><br> <br>#}
+{##}
+{##}
+{#    <input type="Submit"value="Submit">#}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{#</form>#}
+{##}
+{#</body>#}
+{#</html>#}
+{##}
+{#{% endblock %}#}
+
+
+{% extends 'Police_station/index.html' %}
+{% block body %}
+
+<form action="/myapp/Add_police_evidence_post/" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Description</label>
+    <input type="text" name="Description" required><br><br>
+
+    <label>Type</label>
+    <input type="text" name="Type" required><br><br>
+
+    <label>Collected date</label>
+    <input type="date" name="Collecteddate" required><br><br>
+
+    <label>Verified</label>
+    <input type="text" name="Verified" required><br><br>
+
+    <label>Report File</label>
+    <input type="file" name="ReportFile" required><br><br>
+
+    <input type="submit" value="Submit">
+</form>
+
+{% endblock %}

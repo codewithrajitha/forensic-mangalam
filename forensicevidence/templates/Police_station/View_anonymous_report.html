@@ -1,0 +1,36 @@
+{% extends 'Police_station/index.html' %}
+{% block body %}
+
+<div class="container mt-4">
+    <h3 class="mb-4">Anonymous Reports</h3>
+
+    <table class="table table-bordered table-striped">
+        <thead class=" table-dark">
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in data %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ r.Title }}</td>
+                <td>{{ r.Description }}</td>
+
+                <td>{{ r.Date }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center text-muted">
+                    No anonymous reports found
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

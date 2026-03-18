@@ -1,0 +1,44 @@
+{% extends 'Police_station/index.html' %}
+{% block body %}
+
+<div class="container mt-4">
+    <h3>Assigned Staff for This Case</h3>
+
+    <table class="table table-bordered table-striped mt-3">
+        <thead class=" table-dark">
+            <tr>
+                <th>#</th>
+                <th>Staff Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Allocation Type</th>
+                <th>Date</th>
+                <th>Chat</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in assignments %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ a.STAFF.Name }}</td>
+                <td>{{ a.STAFF.Email }}</td>
+                <td>{{ a.STAFF.Phone }}</td>
+                <td>{{ a.Type }}</td>
+                <td>{{ a.Date }}</td>
+                <td>
+                    <a href="/myapp/police_chat_with_staff/{{ a.STAFF.LOGIN.id }}"
+                       class="btn btn-success btn-sm">
+                        Chat
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center">No staff assigned</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

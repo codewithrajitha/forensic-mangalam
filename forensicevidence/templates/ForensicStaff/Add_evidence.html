@@ -1,0 +1,54 @@
+{% extends 'ForensicStaff/index.html' %}
+{% block body %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header text-white text-center">
+                    <h4 class="mb-0">Add Evidence</h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <form method="post"
+                          enctype="multipart/form-data"
+                          action="/myapp/Add_evidence_POST/">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Evidence Description</label>
+                            <textarea name="description"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Enter evidence description..."
+                                      required></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Upload Report File</label>
+                            <input type="file"
+                                   name="report_file"
+                                   class="form-control"
+                                   required>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                Add Evidence
+                            </button>
+                            <a href="javascript:history.back()"
+                               class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

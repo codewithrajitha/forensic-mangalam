@@ -1,0 +1,109 @@
+{% extends 'Admin/adminhome.html' %}
+{% block body %}
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header text-white">
+            <h4 class="mb-0">Add Court Details</h4>
+        </div>
+
+        <div class="card-body">
+            <form action="/myapp/Add_court_POST/" method="post" class="needs-validation" novalidate>
+                {% csrf_token %}
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Court Name</label>
+                        <input type="text" name="CourtName" class="form-control" required>
+                        <div class="invalid-feedback">Court name is required</div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Type of Court</label>
+                        <input type="text" name="Typeofcourt" class="form-control" required>
+                        <div class="invalid-feedback">Type of court is required</div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Place</label>
+                        <input type="text" name="Place" class="form-control" required>
+                        <div class="invalid-feedback">Place is required</div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Post</label>
+                        <input type="text" name="Post" class="form-control" required>
+                        <div class="invalid-feedback">Post is required</div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Pin</label>
+                        <input type="number" name="Pin" class="form-control" required minlength="6">
+                        <div class="invalid-feedback">Enter valid 6-digit pin</div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Phone</label>
+                        <input type="text" name="Phone" class="form-control" required pattern="[6-9][0-9]{10}">
+                        <div class="invalid-feedback">Enter valid 10-digit phone number</div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="Email" class="form-control" required>
+                        <div class="invalid-feedback">Enter a valid email</div>
+                    </div>
+                </div>
+
+                <!-- New Row for Username and Password -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" name="username" class="form-control" required>
+                        <div class="invalid-feedback">Username is required</div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" required>
+                        <div class="invalid-feedback">Password is required</div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success px-4">
+                        Add Court
+                    </button>
+                    <button type="reset" class="btn btn-secondary px-4 ms-2">
+                        Reset
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap Validation Script -->
+<script>
+(() => {
+  'use strict';
+  const forms = document.querySelectorAll('.needs-validation');
+
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    }, false);
+  });
+})();
+</script>
+
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'ForensicStaff/index.html' %}
+{% block body %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat with {{ chat_user.get_full_name|default:chat_user.username }}</title>
+{#    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">#}
+    <style>
+        .chat-container { max-width: 600px; margin: 20px auto; }
+        .message { padding: 10px; border-radius: 10px; margin-bottom: 10px; max-width: 70%; }
+        .message.user { background-color: #f0f0f0; text-align: left; margin-left: 0; }
+        .message.staff { background-color: #0d6efd; color: white; text-align: right; margin-left: auto; }
+        .chat-box { display: flex; gap: 10px; }
+    </style>
+</head>
+<body>
+<div class="chat-container">
+    <h3>Chat with {{ chat_user.get_full_name|default:chat_user.username }}</h3>
+    <div id="chatMessages" style="height:400px; overflow-y:scroll; border:1px solid #ccc; padding:10px;">
+        {% for msg in messages %}
+            <div class="message {{ msg.sender }}">
+                <p>{{ msg.message }}</p>
+                <small>{{ msg.date }}</small>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="chat-box mt-3">
+        <input type="text" id="messageInput" class="form-control" placeholder="Type a message...">
+        <button class="btn btn-primary" id="sendBtn">Send</button>
+    </div>
+</div>
+
+<script>
+    const sendBtn = document.getElementById("sendBtn");
+    const messageInput = document.getElementById("messageInput");
+    const chatMessages = document.getElementById("chatMessages");
+
+    sendBtn.addEventListener("click", async () => {
+        const message = messageInput.value.trim();
+        if (!message) return;
+
+        const formData = new FormData();
+        formData.append("message", message);
+
+        const response = await fetch("", {method:"POST", body: formData});
+        const data = await response.json();
+
+        if (data.status === "success") {
+            // append message to chat
+            const div = document.createElement("div");
+            div.className = "message staff";
+            div.innerHTML = `<p>${message}</p><small>${new Date().toLocaleString()}</small>`;
+            chatMessages.appendChild(div);
+            messageInput.value = "";
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        } else {
+            alert(data.message);
+        }
+    });
+
+    // Optional: auto-refresh every 3 seconds
+    setInterval(async () => {
+        const response = await fetch(location.href);
+        const html = await response.text();
+        const tempDiv = document.createElement("div");
+        tempDiv.innerHTML = html;
+        const newMessages = tempDiv.querySelectorAll(".message");
+        chatMessages.innerHTML = "";
+        newMessages.forEach(m => chatMessages.appendChild(m));
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 3000);
+</script>
+</body>
+</html>
+{% endblock %}

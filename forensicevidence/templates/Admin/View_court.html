@@ -1,0 +1,69 @@
+{% extends 'Admin/adminhome.html' %}
+{% block body %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Data Table</title>
+  <!-- Bootstrap CSS -->
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+  <!-- DataTables CSS -->
+  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-5">
+    <h2 class="mb-4">View Court</h2>
+    <table id="registrationTable" class="table table-striped table-bordered">
+      <thead class=" table-dark">
+        <tr>
+          <th>#</th>
+         <th>Court Name</th>
+        <th>Place</th>
+        <th>Pin</th>
+        <th>Post</th>
+        <th>Phone</th>
+        <th>Type of court</th>
+        <th>Email</th>
+            <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Sample Data Row -->
+        {% for foo in a  %}
+
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ foo.Court_name }}</td>
+        <td>{{ foo.Place }}</td>
+        <td>{{ foo.Pin }}</td>
+        <td>{{ foo.Post }}</td>
+        <td>{{ foo.Phone }}</td>
+        <td>{{ foo.Type_of_court }}</td>
+        <td>{{ foo.Email }}</td>
+
+            <td><a href="/myapp/Update_get/{{ foo.id }}#about" class="btn btn-success">Edit</a><br>
+            <a href="/myapp/delete_court/{{ foo.id }}" class="btn btn-warning">Delete</a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+        <!-- Add more rows dynamically from backend -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('#registrationTable').DataTable();
+    });
+  </script>
+</body>
+</html>
+
+
+
+{% endblock %}

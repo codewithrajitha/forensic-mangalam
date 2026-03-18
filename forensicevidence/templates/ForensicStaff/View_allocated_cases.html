@@ -1,0 +1,51 @@
+{% extends 'ForensicStaff/index.html' %}
+{% block body %}
+
+<div class="container mt-4">
+    <h3>My Allocated Cases</h3>
+
+    <table class="table table-bordered table-striped mt-3">
+        <thead class=" table-dark">
+            <tr>
+                <th>#</th>
+                <th>Case Title</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Police Station</th>
+                <th>Assigned Type</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in assigned_cases %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ a.CRIME.Title }}</td>
+                <td>{{ a.CRIME.Description }}</td>
+                <td>{{ a.CRIME.Status }}</td>
+                <td>{{ a.CRIME.POLICE.Station_name }}</td>
+                <td>{{ a.Type }}</td>
+                <td>{{ a.Date }}</td>
+                <td>
+                    <a href="/myapp/Add_evidence/{{ a.CRIME.id }}#about"
+                       class="btn btn-sm btn-primary">
+                        Add Evidence
+                    </a>
+               <br><br>
+                    <a href="/myapp/View_evidence/{{ a.CRIME.id }}#about"
+                       class="btn btn-sm btn-primary">
+                        View Evidence
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" class="text-center">No cases allocated</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
